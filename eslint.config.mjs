@@ -10,6 +10,8 @@ const compat = new FlatCompat({
 });
 
 const eslintConfig = [
+  // Vendored Liquid Glass registry code: copied verbatim, never edited, so not linted.
+  { ignores: ["components/liquid-glass/**"] },
   ...compat.extends("next/core-web-vitals", "next/typescript"),
 ];
 
