@@ -4,6 +4,7 @@ import { GlassButtonGroup, GlassButtonGroupItem } from "@/components/liquid-glas
 import { GlassCard } from "@/components/liquid-glass/glass-card";
 import Clock from "@/components/Clock";
 import ContactForm from "@/components/ContactForm";
+import Logo, { TechList } from "@/components/Logo";
 import { apps, earlierWork, education, experience, profile, skills, type App } from "@/lib/content";
 
 const storeName = { "app-store": "App Store", "google-play": "Google Play" } as const;
@@ -77,7 +78,7 @@ function Hero() {
           {profile.role}. I build web and mobile products from the database to the app store.
         </p>
         <p className="meta text-paper/70 sm:text-right">
-          {profile.location} / hybrid or remote
+          {profile.location} / on-site, hybrid or remote
           <br />
           <a href={`mailto:${profile.email}`} className="text-paper hover:text-paper/70">{profile.email}</a>
         </p>
@@ -170,8 +171,16 @@ function AppShowcase({ app }: { app: App }) {
           <p className="text-xl leading-snug text-paper/90 md:text-2xl">{app.description}</p>
           <div className="mt-8 flex flex-wrap gap-3">
             {app.stores.map((s) => (
-              <GlassButton key={s.store} asChild material="tinted" size="lg" className="bg-paper text-ink">
+              <GlassButton
+                key={s.store}
+                asChild
+                material="tinted"
+                size="lg"
+                className="bg-paper text-ink"
+              >
                 <a href={s.href} {...ext} aria-label={`${app.name} on ${storeName[s.store]}`}>
+                  {/* ponytail: logo inside the link; GlassButton's icon prop breaks asChild (Slot wants one child). */}
+                  <Logo name={storeName[s.store]} />
                   {storeName[s.store]}
                 </a>
               </GlassButton>
@@ -185,7 +194,7 @@ function AppShowcase({ app }: { app: App }) {
               <li key={h} className="border-t border-paper/15 pt-3 leading-snug">{h}</li>
             ))}
           </ul>
-          <p className="meta mt-6 text-paper/70">{app.stack.join(" / ")}</p>
+          <TechList items={app.stack} className="meta mt-6 text-paper/70" logoClassName="size-3.5" />
         </div>
       </div>
     </article>
@@ -218,7 +227,9 @@ function Experience() {
         {skills.map((s) => (
           <div key={s.group} className="grid gap-2 border-t border-ink/20 py-5 md:grid-cols-[1fr_3.2fr] md:gap-8">
             <dt className="meta pt-1 text-ink/70">{s.group}</dt>
-            <dd className="text-xl font-medium tracking-tight md:text-2xl">{s.items.join(" / ")}</dd>
+            <dd>
+              <TechList items={s.items} className="gap-x-7 text-xl font-medium tracking-tight md:text-2xl" />
+            </dd>
           </div>
         ))}
       </dl>

@@ -4,7 +4,7 @@ export const profile = {
   name: "Enes Sarıhan",
   role: "Software Engineer · React Native & Next.js",
   location: "İzmir, Türkiye",
-  availability: "Open to React Native, mobile and full-stack roles: İzmir, hybrid or remote.",
+  availability: "Open to React Native, mobile and full-stack roles: on-site in İzmir, hybrid or remote.",
   email: "enessarihan35@icloud.com",
   github: "https://github.com/enesarihan",
   linkedin: "https://www.linkedin.com/in/enesarihan",
@@ -44,7 +44,7 @@ export const apps: App[] = [
       "Inngest orchestrates Gemini for lyrics, storyboards and images; fal.ai video models render the scenes",
       "FFmpeg on AWS Batch (Spot, CDK) composes the final clip",
     ],
-    stack: ["React Native", "Expo", "Supabase", "Next.js", "Inngest", "AWS Batch", "RevenueCat"],
+    stack: ["React Native", "Expo", "Supabase", "Next.js", "Inngest", "AWS Batch", "FFmpeg", "RevenueCat"],
     stores: [
       { store: "app-store", href: "https://apps.apple.com/app/caspy-social-music-app/id6796830725" },
       { store: "google-play", href: "https://play.google.com/store/apps/details?id=co.caspy.app" },
@@ -75,7 +75,6 @@ export const apps: App[] = [
     stack: ["Expo", "React Native", "SQLite", "WidgetKit", "Glance", "RevenueCat", "AdMob"],
     stores: [
       { store: "app-store", href: "https://apps.apple.com/app/tallune/id6825336576" },
-      // ponytail: Play listing is already public (checked 2026-12-19) though the CV says "Android in progress"; confirm with Enes.
       { store: "google-play", href: "https://play.google.com/store/apps/details?id=co.tallune.app" },
     ],
     icon: "/apps/tallune-icon.png",
