@@ -3,9 +3,9 @@ import { GlassButton } from "@/components/liquid-glass/glass-button";
 import { GlassButtonGroup, GlassButtonGroupItem } from "@/components/liquid-glass/glass-button-group";
 import { GlassCard } from "@/components/liquid-glass/glass-card";
 import Clock from "@/components/Clock";
-import ContactForm from "@/components/ContactForm";
+import CopyEmail from "@/components/CopyEmail";
 import Logo, { TechList } from "@/components/Logo";
-import { apps, earlierWork, education, experience, profile, skills, type App } from "@/lib/content";
+import { apps, channels, earlierWork, education, experience, profile, skills, type App } from "@/lib/content";
 
 const storeName = { "app-store": "App Store", "google-play": "Google Play" } as const;
 const ext = { target: "_blank", rel: "noopener noreferrer" } as const;
@@ -281,13 +281,30 @@ function Contact() {
       <h2 id="contact-title" className="display select-none whitespace-nowrap text-[19vw]">
         Let&apos;s talk
       </h2>
-      <div className="mx-auto mt-14 max-w-3xl">
-        <p className="mb-10 max-w-xl text-lg text-paper/85">
+      <div className="mt-14 flex flex-wrap items-end justify-between gap-6">
+        <p className="max-w-xl text-lg text-paper/85">
           Hiring for React Native, mobile or full-stack work, or building something and want a second pair of hands?
-          Send a note.
+          Reach me wherever suits you; I answer on all of them.
         </p>
-        <ContactForm />
+        <CopyEmail />
       </div>
+      <ul className="mt-14 border-b border-paper/20">
+        {channels.map((c) => (
+          <li key={c.name}>
+            <a
+              href={c.href}
+              {...(c.href.startsWith("mailto:") ? {} : ext)}
+              className="group -mx-3 grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-4 gap-y-1 border-t border-paper/20 px-3 py-5 transition-colors hover:bg-paper hover:text-ink focus-visible:bg-paper focus-visible:text-ink sm:grid-cols-[auto_minmax(0,1fr)_auto] md:gap-x-6 md:py-7"
+            >
+              <Logo name={c.name} className="size-7 md:size-11" />
+              <span className="display text-[11vw] leading-none sm:text-[8vw] md:text-[6.5vw]">{c.name}</span>
+              <span className="meta col-start-2 text-paper/70 group-hover:text-ink/70 group-focus-visible:text-ink/70 sm:col-start-auto sm:text-right">
+                {c.handle}
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }
@@ -296,9 +313,6 @@ function Footer() {
   return (
     <footer className="meta flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-paper/15 bg-ink px-4 py-6 text-paper/70 sm:px-6">
       <span>© {new Date().getFullYear()} Enes Sarıhan</span>
-      <a href={profile.github} {...ext} className="hover:text-paper">GitHub/</a>
-      <a href={profile.linkedin} {...ext} className="hover:text-paper">LinkedIn/</a>
-      <a href={profile.instagram} {...ext} className="hover:text-paper">Instagram/</a>
       <a href="#top" className="ml-auto hover:text-paper">Back to top</a>
     </footer>
   );

@@ -15,6 +15,15 @@ export const profile = {
     "Early adopter of agentic coding: I plan the work, orchestrate AI agents with Claude Code and review their output, shipping at team speed without lowering the bar.",
 };
 
+// Every way to reach Enes, in the order a recruiter would pick them.
+export const channels = [
+  { name: "Email", handle: profile.email, href: `mailto:${profile.email}` },
+  { name: "WhatsApp", handle: "Message me", href: "https://wa.me/905377285464" },
+  { name: "LinkedIn", handle: "in/enesarihan", href: profile.linkedin },
+  { name: "GitHub", handle: "@enesarihan", href: profile.github },
+  { name: "Instagram", handle: "@enesarihan", href: profile.instagram },
+];
+
 export type StoreLink = { store: "app-store" | "google-play"; href?: string; soon?: boolean };
 
 export type App = {
